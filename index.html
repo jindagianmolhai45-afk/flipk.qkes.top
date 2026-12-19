@@ -7,6 +7,19 @@
   <style>
     body { font-family: system-ui, sans-serif; margin: 0; padding: 20px; background: #111; color: #fff; text-align: center; }
     .card { max-width: 440px; margin: 24px auto; background: #1c1c1c; padding: 20px; border-radius: 14px; }
+    .banner-top,
+    .banner-bottom {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .banner-top {
+      margin-bottom: 14px;
+    }
+    .banner-bottom {
+      margin-top: 16px;
+    }
     button { width: 100%; padding: 12px 16px; margin-top: 12px; border: 0; border-radius: 10px; background: #ff5722; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .bar-wrap { width: 100%; height: 14px; background: #333; border-radius: 99px; overflow: hidden; margin: 14px 0; }
@@ -18,6 +31,8 @@
 <body>
   <div id="app">
     <div class="card">
+      <img src="/top-banner.jpg" alt="Offer Banner" class="banner-top" />
+
       <div id="step1">
         <h2>नए साल का खास ऑफ़र</h2>
         <p>अपना ऑफ़र चेक करने के लिए आगे बढ़ें।</p>
@@ -44,6 +59,8 @@
         <a href="https://qkes.top" target="_blank" rel="noopener">Offer Link 2</a>
         <a href="https://qkes.top" target="_blank" rel="noopener">Offer Link 3</a>
       </div>
+
+      <img src="/bottom-banner.jpg" alt="Offer Preview" class="banner-bottom" />
     </div>
   </div>
 
