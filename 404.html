@@ -55,6 +55,7 @@
       background: #ffffff;
       color: #111827;
       font-size: 16px;
+      margin-top: 8px;
     }
     button {
       width: 100%;
@@ -62,12 +63,13 @@
       margin-top: 12px;
       border: 0;
       border-radius: 10px;
-      background: #ff5722;
+      background: #0b2da6;
       color: #ffffff;
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
     }
+    button:hover { background: #092487; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
     .bar-wrap {
       width: 100%;
@@ -212,13 +214,14 @@
         <div id="step1">
           <h2>नए साल का खास ऑफ़र</h2>
           <p>अपना ऑफ़र चेक करने के लिए आगे बढ़ें।</p>
-          <button id="checkBtn">Check Offer</button>
+          <button id="checkBtn">अभी प्राप्त करें</button>
         </div>
 
         <div id="step2" style="display:none;">
-          <h3>मोबाइल नंबर दर्ज करें</h3>
-          <input id="phoneInput" type="tel" maxlength="10" placeholder="10 अंकों का नंबर" />
-          <button id="continueBtn">Continue</button>
+          <h3>अपना मोबाइल नंबर दर्ज करें</h3>
+          <p>ऑफ़र की पात्रता जांचने के लिए 10 अंकों का नंबर डालें।</p>
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" />
+          <button id="continueBtn">आगे बढ़ें</button>
         </div>
 
         <div id="step3" style="display:none;">
@@ -360,11 +363,13 @@
       $("checkBtn").onclick = () => {
         $("step1").style.display = "none";
         $("step2").style.display = "block";
+        $("phoneInput").focus();
       };
 
-      $("continueBtn").onclick = () => {
-        const phone = $("phoneInput").value.trim();
-        if (!/^\d{10}$/.test(phone)) return alert("सही 10 अंकों का नंबर डालें");
+      function submitPhone() {
+        const phone = $("phoneInput").value.replace(/\D/g, "").trim();
+        $("phoneInput").value = phone;
+        if (!/^\d{10}$/.test(phone)) return alert("सही 10 अंकों का मोबाइल नंबर डालें");
         $("step2").style.display = "none";
         $("step3").style.display = "block";
 
@@ -376,7 +381,12 @@
           const s = String(sec % 60).padStart(2, "0");
           $("timer").textContent = `${h}:${m}:${s}`;
         }, 1000);
-      };
+      }
+
+      $("continueBtn").onclick = submitPhone;
+      $("phoneInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") submitPhone();
+      });
 
       function randStr(n) {
         const c = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
