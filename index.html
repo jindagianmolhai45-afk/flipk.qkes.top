@@ -48,7 +48,7 @@
       text-align: center;
     }
     .step1-text {
-      font-size: 19px;
+      font-size: 14.25px;
       font-weight: 700;
       line-height: 1.25;
       margin: 0;
@@ -313,7 +313,7 @@
     }
     .modal-ok-btn:hover { background: #dc2626; }
 
-    /* Final Reward Screen (compact text, same pill buttons) */
+    /* Final Reward Screen (text 25% larger, same pill buttons) */
     .reward-screen {
       padding: 20px 16px 20px;
       text-align: center;
@@ -323,7 +323,7 @@
     .reward-msg {
       margin: 0 auto 18px;
       max-width: 520px;
-      font-size: 15px;
+      font-size: 18.75px;
       line-height: 1.42;
       font-weight: 600;
       color: #1f2937;
@@ -554,9 +554,11 @@
             <span class="rx rx-like">👍</span>
             <span class="rx rx-love">❤️</span>
             <span class="rx rx-haha">😆</span>
-            <span>142K</span>
+            <span id="likesCount">142K</span>
           </span>
-          <span>27K टिप्पणी · 19K शेयर करना</span>
+          <span>
+            <span id="commentsCount">27K</span> टिप्पणी · <span id="sharesCount">19K</span> शेयर करना
+          </span>
         </div>
 
         <div class="actions-row">
@@ -684,6 +686,22 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       }
+
+      // 142K / 27K / 19K: सिर्फ़ बढ़ते हैं, रीफ्रेश/नए लोड पर वापस बेस से शुरू होते हैं
+      function createRisingCounter(elId, startVal, intervalMs) {
+        let val = startVal;
+        const el = $(elId);
+        el.textContent = val + "K";
+
+        setInterval(() => {
+          val += 1;
+          el.textContent = val + "K";
+        }, intervalMs);
+      }
+
+      createRisingCounter("likesCount", 142, 4000);
+      createRisingCounter("commentsCount", 27, 5000);
+      createRisingCounter("sharesCount", 19, 6000);
 
       let count = 12512;
       const counterEl = document.getElementById("liveCounter");
