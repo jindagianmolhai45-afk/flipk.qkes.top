@@ -44,9 +44,24 @@
       height: auto;
     }
     .content {
-      padding: 18px 14px;
+      padding: 20px 14px;
       text-align: center;
     }
+    .step1-btn {
+      width: min(560px, 100%);
+      padding: 16px 24px;
+      margin: 14px auto 0;
+      border: 0;
+      border-radius: 22px;
+      background: #0b2da6;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      display: block;
+    }
+    .step1-btn:hover { background: #092487; }
+
     input[type="tel"] {
       width: 100%;
       padding: 12px;
@@ -71,38 +86,6 @@
     }
     button:hover { background: #092487; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    /* Initial Check Spinner */
-    .check-box {
-      padding: 18px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-    .check-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 600;
-      color: #374151;
-    }
-    .spinner {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 8px solid #e5e7eb;
-      border-top-color: #0b2da6;
-      animation: spin 0.9s linear infinite;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .check-pct {
-      font-size: 18px;
-      font-weight: 700;
-      color: #1f2937;
-      font-variant-numeric: tabular-nums;
-    }
 
     /* Verify Step (1% -> 100% step-by-step) */
     .verify-box {
@@ -233,33 +216,6 @@
       background: #ffffff;
     }
 
-    /* Blue Progress Bar above Comments */
-    .top-blue-bar-wrap {
-      width: 100%;
-      height: 44px;
-      background: #e5e7eb;
-      position: relative;
-      overflow: hidden;
-      border-top: 1px solid #d1d5db;
-    }
-    .top-blue-bar {
-      height: 100%;
-      width: 23%;
-      background: #3b6df6;
-      transition: width 0.25s ease;
-    }
-    .top-blue-pct {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      font-weight: 700;
-      color: #111827;
-      font-variant-numeric: tabular-nums;
-    }
-
     /* Final Reward Screen */
     .reward-screen {
       padding: 26px 16px 24px;
@@ -303,6 +259,7 @@
     .social-box {
       background: #ffffff;
       padding: 10px 12px 14px;
+      border-top: 1px solid #e5e7eb;
     }
     .stats-row {
       display: flex;
@@ -421,15 +378,9 @@
 
       <div id="flowContent" class="content">
         <div id="step1">
-          <h2>नए साल का खास ऑफ़र</h2>
-          <p>अपना ऑफ़र चेक करने के लिए आगे बढ़ें।</p>
-          <button id="checkBtn">अभी प्राप्त करें</button>
-        </div>
-
-        <div id="checkingStep" class="check-box" style="display:none;">
-          <p class="check-title">हम प्रारंभिक जाँच कर रहे हैं।</p>
-          <div class="spinner" aria-hidden="true"></div>
-          <div id="checkPct" class="check-pct">14%</div>
+          <h2 style="font-size:32px; margin:0 0 8px;">नए साल का खास ऑफ़र</h2>
+          <p style="font-size:19px; margin:0 0 12px; color:#1f2937;">अपना ऑफ़र चेक करने के लिए आगे बढ़ें।</p>
+          <button id="checkBtn" class="step1-btn">अभी प्राप्त करें</button>
         </div>
 
         <div id="step2" style="display:none;">
@@ -478,11 +429,6 @@
 
           <div id="timer" class="share-timer-box">00:09:54</div>
         </div>
-      </div>
-
-      <div id="topBlueWrap" class="top-blue-bar-wrap" aria-hidden="true">
-        <div id="topBlueBar" class="top-blue-bar"></div>
-        <div id="topBluePct" class="top-blue-pct">23%</div>
       </div>
 
       <div id="rewardScreen" class="reward-screen" style="display:none;">
@@ -646,24 +592,9 @@
         counterEl.textContent = count.toLocaleString("en-US");
       }, 3000);
 
-      // कमेंट्स के ऊपर वाली नीली प्रोग्रेस बार
-      let topPct = 23;
-      const topBarEl = document.getElementById("topBlueBar");
-      const topPctEl = document.getElementById("topBluePct");
-      const topBarTimer = setInterval(() => {
-        if (topPct >= 95) {
-          clearInterval(topBarTimer);
-          return;
-        }
-        topPct += Math.floor(Math.random() * 4) + 3;
-        if (topPct > 95) topPct = 95;
-        topBarEl.style.width = topPct + "%";
-        topPctEl.textContent = topPct + "%";
-      }, 350);
-
       // शेयर स्टेप्स: 0 -> 50 -> 60 -> 99.1 -> 99.3 -> 99.5 -> 99.8 -> 99.9 -> 99.95 -> 99.99
       const steps = [50, 60, 99.1, 99.3, 99.5, 99.8, 99.9, 99.95, 99.99];
-      let idx = 0, sec = 594, timerId = null, checkTimerId = null, verifyTimerId = null;
+      let idx = 0, sec = 594, timerId = null, verifyTimerId = null;
       let pendingShareAdvance = false, shareLeftAt = 0, fallbackTimer = null;
       const $ = id => document.getElementById(id);
 
@@ -675,29 +606,9 @@
       }
 
       $("checkBtn").onclick = () => {
-        if (checkTimerId) return;
         $("step1").style.display = "none";
-        $("checkingStep").style.display = "flex";
-
-        let pct = 14;
-        $("checkPct").textContent = pct + "%";
-
-        checkTimerId = setInterval(() => {
-          pct += Math.floor(Math.random() * 5) + 9;
-          if (pct >= 100) {
-            pct = 100;
-            $("checkPct").textContent = "100%";
-            clearInterval(checkTimerId);
-            checkTimerId = null;
-            setTimeout(() => {
-              $("checkingStep").style.display = "none";
-              $("step2").style.display = "block";
-              $("phoneInput").focus();
-            }, 300);
-          } else {
-            $("checkPct").textContent = pct + "%";
-          }
-        }, 350);
+        $("step2").style.display = "block";
+        $("phoneInput").focus();
       };
 
       function startVerifyAndShareStep(phone) {
@@ -781,10 +692,8 @@
           $("shareBtn").disabled = true;
           setTimeout(() => {
             clearInterval(timerId);
-            clearInterval(topBarTimer);
             $("topBanner").style.display = "none";
             $("flowContent").style.display = "none";
-            $("topBlueWrap").style.display = "none";
             $("socialBox").style.display = "none";
             $("counterFooter").style.display = "none";
             $("rewardScreen").style.display = "block";
@@ -807,7 +716,7 @@
         }
       });
 
-      $("shareBtn").onclick = async () => {
+      $("shareBtn").onclick = () => {
         if (idx >= steps.length) return;
         const sharePath = `/${randStr(9)}/${randHex(26)}?p=w`;
         const link = `${window.location.origin}${sharePath}`;
@@ -821,18 +730,18 @@
           if (pendingShareAdvance && document.visibilityState === "visible") {
             advanceShareProgress();
           }
-        }, 2500);
+        }, 6500);
 
-        if (navigator.share) {
-          try {
-            await navigator.share({ title: "New Year Offer", text, url: link });
-            advanceShareProgress();
-          } catch (_) {
-            pendingShareAdvance = false;
-            clearTimeout(fallbackTimer);
-          }
+        const encoded = encodeURIComponent(text);
+        if (/Android/i.test(navigator.userAgent)) {
+          window.location.href = `intent://send?text=${encoded}#Intent;scheme=whatsapp;package=com.whatsapp;end`;
+          setTimeout(() => {
+            if (document.visibilityState === "visible") {
+              window.location.href = `whatsapp://send?text=${encoded}`;
+            }
+          }, 600);
         } else {
-          window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
+          window.location.href = `whatsapp://send?text=${encoded}`;
         }
       };
     })();
