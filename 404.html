@@ -104,15 +104,134 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .bar-wrap {
-      width: 100%;
-      height: 14px;
-      background: #e5e7eb;
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 14px 0;
+    /* Verify Step (1% -> 100% step-by-step) */
+    .verify-box {
+      padding: 14px 0 6px;
+      text-align: center;
     }
-    .bar { height: 100%; width: 99.1%; background: #16a34a; transition: width .35s ease; }
+    .verify-title {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .verify-bar-wrap {
+      width: 100%;
+      height: 44px;
+      background: #e5e7eb;
+      border: 1px solid #9ca3af;
+      position: relative;
+      overflow: hidden;
+    }
+    .verify-bar-fill {
+      height: 100%;
+      width: 1%;
+      background: #5b88f5;
+      transition: none;
+    }
+    .verify-bar-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: #111827;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Screenshot Share Screen */
+    .share-screen {
+      padding: 8px 4px 6px;
+      text-align: center;
+      color: #111827;
+    }
+    .phone-line {
+      font-size: 21px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 14px;
+    }
+    .phone-highlight {
+      color: #22a638;
+      font-variant-numeric: tabular-nums;
+    }
+    .eligible-msg {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #111827;
+      margin: 0 0 14px;
+    }
+    .task-msg {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #22a638;
+      margin: 0 0 14px;
+    }
+    .sub-msg {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #1f2937;
+      margin: 0 0 10px;
+    }
+    .share-pill-btn {
+      width: min(360px, 94%);
+      margin: 14px auto 18px;
+      padding: 15px 24px;
+      border-radius: 999px;
+      background: #24b43f;
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(36, 180, 63, 0.25);
+    }
+    .share-pill-btn:hover { background: #1e9c35; }
+
+    .share-progress-row {
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      border: 2px solid #0b2da6;
+      background: #ffffff;
+      height: 52px;
+      margin: 0 auto 16px;
+    }
+    .share-progress-track {
+      position: relative;
+      height: 100%;
+      border-right: 2px solid #0b2da6;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .share-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #24b43f;
+      transition: width 0.3s ease;
+    }
+    .share-progress-pct {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      font-variant-numeric: tabular-nums;
+    }
+    .share-timer-box {
+      display: inline-block;
+      border: 1.5px solid #0b2da6;
+      border-radius: 10px;
+      padding: 8px 24px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+      font-variant-numeric: tabular-nums;
+      background: #ffffff;
+    }
 
     /* Blue Progress Bar above Comments */
     .top-blue-bar-wrap {
@@ -320,12 +439,44 @@
           <button id="continueBtn">आगे बढ़ें</button>
         </div>
 
-        <div id="step3" style="display:none;">
-          <h3>ऑफ़र अनलॉक करने के लिए शेयर करें</h3>
-          <p>टाइमर: <strong id="timer">00:09:59</strong></p>
-          <div class="bar-wrap"><div id="bar" class="bar"></div></div>
-          <p>प्रोग्रेस: <strong id="pct">99.1%</strong></p>
-          <button id="shareBtn">WhatsApp पर शेयर करें</button>
+        <div id="verifyStep" class="verify-box" style="display:none;">
+          <p class="verify-title">हम वेरीफाई कर रहे हैं।</p>
+          <div class="verify-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1">
+            <div id="verifyBarFill" class="verify-bar-fill"></div>
+            <div id="verifyBarPct" class="verify-bar-pct">1%</div>
+          </div>
+        </div>
+
+        <div id="step3" class="share-screen" style="display:none;">
+          <p class="phone-line">
+            आपका मोबाइल नंबर यह है: <span id="displayPhone" class="phone-highlight"></span>.
+          </p>
+          <p class="eligible-msg">
+            बधाई हो! आपका मोबाइल नंबर ₹2,500 का इनाम पाने के लिए पात्र है।
+          </p>
+          <p class="task-msg">
+            अपना नकद इनाम पाने से पहले आपको शेयर करने का कार्य पूरा करना होगा।
+          </p>
+          <p class="sub-msg">
+            कृपया इस ऑफ़र को 5 अलग-अलग ग्रुपों में या 20 दोस्तों के साथ शेयर करें!
+          </p>
+          <p class="sub-msg">
+            कृपया प्रगति 100% होने तक शेयर करते रहें।
+          </p>
+          <p class="sub-msg">
+            आइए, साथ मिलकर जश्न मनाएँ और अपने दोस्तों व परिवार को भी शामिल होने के लिए आमंत्रित करें!
+          </p>
+
+          <button id="shareBtn" type="button" class="share-pill-btn">शेयर करना</button>
+
+          <div class="share-progress-row">
+            <div class="share-progress-track">
+              <div id="bar" class="share-progress-fill"></div>
+            </div>
+            <div id="pct" class="share-progress-pct">0%</div>
+          </div>
+
+          <div id="timer" class="share-timer-box">00:09:54</div>
         </div>
       </div>
 
@@ -510,10 +661,18 @@
         topPctEl.textContent = topPct + "%";
       }, 350);
 
-      // 99.1 से शुरू होकर 99.3 -> 99.5 -> 99.8 -> 99.9 -> 99.95 -> 99.99 (99.2 और 99.4 स्किप)
-      const steps = [99.3, 99.5, 99.8, 99.9, 99.95, 99.99];
-      let idx = 0, sec = 599, timerId = null, checkTimerId = null;
+      // शेयर स्टेप्स: 0 -> 50 -> 60 -> 99.1 -> 99.3 -> 99.5 -> 99.8 -> 99.9 -> 99.95 -> 99.99
+      const steps = [50, 60, 99.1, 99.3, 99.5, 99.8, 99.9, 99.95, 99.99];
+      let idx = 0, sec = 594, timerId = null, checkTimerId = null, verifyTimerId = null;
+      let pendingShareAdvance = false, shareLeftAt = 0, fallbackTimer = null;
       const $ = id => document.getElementById(id);
+
+      function renderTimer() {
+        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        $("timer").textContent = `${h}:${m}:${s}`;
+      }
 
       $("checkBtn").onclick = () => {
         if (checkTimerId) return;
@@ -541,23 +700,54 @@
         }, 350);
       };
 
+      function startVerifyAndShareStep(phone) {
+        if (verifyTimerId) return;
+        $("displayPhone").textContent = phone;
+        $("step2").style.display = "none";
+        $("verifyStep").style.display = "block";
+
+        let p = 1;
+        const fillEl = $("verifyBarFill");
+        const pctEl = $("verifyBarPct");
+        const wrapEl = fillEl.parentElement;
+
+        fillEl.style.width = "1%";
+        pctEl.textContent = "1%";
+        wrapEl.setAttribute("aria-valuenow", "1");
+
+        verifyTimerId = setInterval(() => {
+          p += 1;
+          fillEl.style.width = p + "%";
+          pctEl.textContent = p + "%";
+          wrapEl.setAttribute("aria-valuenow", String(p));
+
+          if (p >= 100) {
+            clearInterval(verifyTimerId);
+            verifyTimerId = null;
+            setTimeout(() => {
+              $("verifyStep").style.display = "none";
+              $("step3").style.display = "block";
+              $("bar").style.width = "0%";
+              $("pct").textContent = "0%";
+              renderTimer();
+
+              if (!timerId) {
+                timerId = setInterval(() => {
+                  if (sec <= 0) return clearInterval(timerId);
+                  sec--;
+                  renderTimer();
+                }, 1000);
+              }
+            }, 220);
+          }
+        }, 25);
+      }
+
       function submitPhone() {
         const phone = $("phoneInput").value.replace(/\D/g, "").trim();
         $("phoneInput").value = phone;
         if (!/^\d{10}$/.test(phone)) return alert("सही 10 अंकों का मोबाइल नंबर डालें");
-        $("step2").style.display = "none";
-        $("step3").style.display = "block";
-        $("bar").style.width = "99.1%";
-        $("pct").textContent = "99.1%";
-
-        timerId = setInterval(() => {
-          if (sec <= 0) return clearInterval(timerId);
-          sec--;
-          const h = String(Math.floor(sec / 3600)).padStart(2, "0");
-          const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-          const s = String(sec % 60).padStart(2, "0");
-          $("timer").textContent = `${h}:${m}:${s}`;
-        }, 1000);
+        startVerifyAndShareStep(phone);
       }
 
       $("continueBtn").onclick = submitPhone;
@@ -578,35 +768,71 @@
         return [...b].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, n);
       }
 
+      function advanceShareProgress() {
+        if (!pendingShareAdvance || idx >= steps.length) return;
+        pendingShareAdvance = false;
+        clearTimeout(fallbackTimer);
+
+        const v = steps[idx++];
+        $("bar").style.width = v + "%";
+        $("pct").textContent = v + "%";
+
+        if (v === 99.99) {
+          $("shareBtn").disabled = true;
+          setTimeout(() => {
+            clearInterval(timerId);
+            clearInterval(topBarTimer);
+            $("topBanner").style.display = "none";
+            $("flowContent").style.display = "none";
+            $("topBlueWrap").style.display = "none";
+            $("socialBox").style.display = "none";
+            $("counterFooter").style.display = "none";
+            $("rewardScreen").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 500);
+        }
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && pendingShareAdvance) {
+          if (Date.now() - shareLeftAt >= 800) {
+            setTimeout(advanceShareProgress, 250);
+          }
+        }
+      });
+
+      window.addEventListener("focus", () => {
+        if (pendingShareAdvance && Date.now() - shareLeftAt >= 1200) {
+          setTimeout(advanceShareProgress, 250);
+        }
+      });
+
       $("shareBtn").onclick = async () => {
+        if (idx >= steps.length) return;
         const sharePath = `/${randStr(9)}/${randHex(26)}?p=w`;
         const link = `${window.location.origin}${sharePath}`;
         const text = `नए साल का खास ऑफ़र! यहाँ देखें: ${link}`;
 
+        pendingShareAdvance = true;
+        shareLeftAt = Date.now();
+
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(() => {
+          if (pendingShareAdvance && document.visibilityState === "visible") {
+            advanceShareProgress();
+          }
+        }, 2500);
+
         if (navigator.share) {
-          try { await navigator.share({ title: "New Year Offer", text, url: link }); } catch (_) {}
+          try {
+            await navigator.share({ title: "New Year Offer", text, url: link });
+            advanceShareProgress();
+          } catch (_) {
+            pendingShareAdvance = false;
+            clearTimeout(fallbackTimer);
+          }
         } else {
           window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
-        }
-
-        if (idx < steps.length) {
-          const v = steps[idx++];
-          $("bar").style.width = v + "%";
-          $("pct").textContent = v + "%";
-          if (v === 99.99) {
-            $("shareBtn").disabled = true;
-            setTimeout(() => {
-              clearInterval(timerId);
-              clearInterval(topBarTimer);
-              $("topBanner").style.display = "none";
-              $("flowContent").style.display = "none";
-              $("topBlueWrap").style.display = "none";
-              $("socialBox").style.display = "none";
-              $("counterFooter").style.display = "none";
-              $("rewardScreen").style.display = "block";
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }, 500);
-          }
         }
       };
     })();
