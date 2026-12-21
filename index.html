@@ -28,8 +28,7 @@
       padding: 0;
       background: #ffffff;
       color: #111827;
-      font-family: system-ui, sans-serif;
-      text-align: center;
+      font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
       overflow-x: hidden;
     }
     #app, .card {
@@ -38,19 +37,15 @@
       margin: 0;
       padding: 0;
       background: #ffffff;
-      border-radius: 0;
     }
-    .banner-top, .banner-bottom {
+    .banner-top {
       display: block;
       width: 100%;
-      max-width: 100%;
       height: auto;
-      border-radius: 0;
-      image-rendering: auto;
-      transform: translateZ(0);
     }
     .content {
       padding: 18px 14px;
+      text-align: center;
     }
     input[type="tel"] {
       width: 100%;
@@ -92,12 +87,107 @@
       text-decoration: none;
       border-radius: 10px;
     }
+
+    /* Social Comments Section */
+    .social-box {
+      border-top: 1px solid #e5e7eb;
+      background: #ffffff;
+      padding: 10px 12px 14px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #65676b;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .reactions { display: inline-flex; align-items: center; gap: 4px; }
+    .rx {
+      width: 18px; height: 18px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; color: #fff;
+    }
+    .rx-like { background: #1877f2; }
+    .rx-love { background: #f33e58; }
+    .rx-haha { background: #f7b928; color: #111; }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      color: #65676b;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+      margin-bottom: 12px;
+    }
+
+    .comment {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: flex-start;
+    }
+    .comment.nested { margin-left: 44px; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #dbeafe; color: #1d4ed8;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    .bubble {
+      background: #f0f2f5;
+      border-radius: 14px;
+      padding: 8px 12px;
+      flex: 1;
+    }
+    .author { font-size: 13px; font-weight: 700; color: #385898; margin-bottom: 2px; }
+    .c-text { font-size: 14px; color: #1c1e21; line-height: 1.35; }
+    .c-meta { font-size: 12px; color: #65676b; margin-top: 4px; padding-left: 8px; }
+
+    .comment-input {
+      width: 100%;
+      background: #f0f2f5;
+      color: #65676b;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    /* Bottom Blue Counter Banner */
+    .counter-footer {
+      width: 100%;
+      background: #0b2da6;
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 12px 22px;
+    }
+    .counter-num {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter-sub {
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
     .err-box {
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 24px;
+      text-align: center;
       background: #ffffff;
       color: #111827;
     }
@@ -141,11 +231,76 @@
         </div>
       </div>
 
-      <img
-        src="https://i.ibb.co/rRXJ1L9d/bottom-banner.jpg"
-        alt="Offer Preview"
-        class="banner-bottom"
-      />
+      <div class="social-box">
+        <div class="stats-row">
+          <span class="reactions">
+            <span class="rx rx-like">👍</span>
+            <span class="rx rx-love">❤️</span>
+            <span class="rx rx-haha">😆</span>
+            <span>141K</span>
+          </span>
+          <span>27K टिप्पणी · 14K शेयर करना</span>
+        </div>
+
+        <div class="actions-row">
+          <span>पसंद</span>
+          <span>टिप्पणी</span>
+          <span>शेयर करना</span>
+        </div>
+
+        <div class="comment">
+          <div class="avatar">था</div>
+          <div style="flex:1;">
+            <div class="bubble">
+              <div class="author">थाबो मोकोएना</div>
+              <div class="c-text">पहले तो मुझे संदेह था, लेकिन पता चला कि इसका इस्तेमाल किया जा सकता है। यह वाकई फायदेमंद है!</div>
+            </div>
+            <div class="c-meta">14 मिनट · पसंद · जवाब</div>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="avatar">ले</div>
+          <div style="flex:1;">
+            <div class="bubble">
+              <div class="author">लेराटो डलामिनि</div>
+              <div class="c-text">मैंने इसे आजमाया, डेटा अभी भी सक्रिय है। 👍</div>
+            </div>
+            <div class="c-meta">15 मिनट · पसंद · जवाब</div>
+          </div>
+        </div>
+
+        <div class="comment nested">
+          <div class="avatar">सि</div>
+          <div style="flex:1;">
+            <div class="bubble">
+              <div class="author">सिफो नकोसी</div>
+              <div class="c-text">वाह, मुफ्त में अतिरिक्त डेटा मिल गया, बहुत तेज़ 😊</div>
+            </div>
+            <div class="c-meta">14 मिनट · पसंद · जवाब</div>
+          </div>
+        </div>
+
+        <div class="comment">
+          <div class="avatar">नो</div>
+          <div style="flex:1;">
+            <div class="bubble">
+              <div class="author">नोम्सा वैन डेर मेरवे</div>
+              <div class="c-text">बहुत खुश हूँ 😊 धन्यवाद, मेरे दैनिक कार्यों में बहुत मददगार है!!!</div>
+            </div>
+            <div class="c-meta">17 मिनट · पसंद · जवाब</div>
+          </div>
+        </div>
+
+        <div class="comment-input">एक टिप्पणी लिखें...</div>
+      </div>
+
+      <div class="counter-footer">
+        <div id="liveCounter" class="counter-num">12,512</div>
+        <div class="counter-sub">
+          हज़ारों उपयोगकर्ता पहले ही आसानी से नया साल के अवसर पर विशेष लाभ प्राप्त कर चुके हैं।
+        </div>
+      </div>
     </div>
   </div>
 
@@ -164,6 +319,17 @@
         `;
         return;
       }
+
+      // हर विज़िट पर हमेशा 12,512 से शुरू (localStorage/sessionStorage में सेव नहीं किया)
+      let count = 12512;
+      const counterEl = document.getElementById("liveCounter");
+      counterEl.textContent = count.toLocaleString("en-US");
+
+      setInterval(() => {
+        const step = Math.floor(Math.random() * 11) + 50; // हर 3s में 50 से 60 के बीच बढ़ोतरी
+        count += step;
+        counterEl.textContent = count.toLocaleString("en-US");
+      }, 3000);
 
       const steps = [65, 80, 92, 99.99];
       let idx = 0, sec = 599, timerId = null;
