@@ -47,20 +47,67 @@
       padding: 20px 14px;
       text-align: center;
     }
+    .step1-heading {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 0 0 8px;
+      color: #111827;
+    }
+    .step1-sub {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0 0 14px;
+      color: #1f2937;
+    }
     .step1-btn {
-      width: min(560px, 100%);
-      padding: 16px 24px;
-      margin: 14px auto 0;
+      width: min(360px, 86%);
+      padding: 14px 24px;
+      margin: 10px auto 0;
       border: 0;
-      border-radius: 22px;
+      border-radius: 10px;
       background: #0b2da6;
       color: #ffffff;
       font-size: 20px;
       font-weight: 700;
       cursor: pointer;
       display: block;
+      box-shadow: 0 6px 14px rgba(11, 45, 166, 0.22);
     }
     .step1-btn:hover { background: #092487; }
+
+    /* Initial Check Spinner */
+    .check-box {
+      padding: 18px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .check-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .spinner {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 8px solid #e5e7eb;
+      border-top-color: #0b2da6;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .check-pct {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+      font-variant-numeric: tabular-nums;
+    }
 
     input[type="tel"] {
       width: 100%;
@@ -215,6 +262,58 @@
       font-variant-numeric: tabular-nums;
       background: #ffffff;
     }
+
+    /* Fail Share Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      width: min(390px, 94%);
+      background: #f3f4f6;
+      border-radius: 18px;
+      padding: 22px 20px 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      color: #111827;
+    }
+    .modal-warn {
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ef4444;
+      margin-bottom: 12px;
+    }
+    .modal-text {
+      margin: 0 0 18px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #111827;
+    }
+    .modal-ok-btn {
+      width: min(210px, 80%);
+      margin: 0 auto;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: block;
+    }
+    .modal-ok-btn:hover { background: #dc2626; }
 
     /* Final Reward Screen */
     .reward-screen {
@@ -378,9 +477,15 @@
 
       <div id="flowContent" class="content">
         <div id="step1">
-          <h2 style="font-size:32px; margin:0 0 8px;">नए साल का खास ऑफ़र</h2>
-          <p style="font-size:19px; margin:0 0 12px; color:#1f2937;">अपना ऑफ़र चेक करने के लिए आगे बढ़ें।</p>
+          <h2 class="step1-heading">आप सभी को नया साल की हार्दिक शुभकामनाये!</h2>
+          <p class="step1-sub">हमने सभी के लिए भगवान से हार्दिक उपहार तैयार किया है!</p>
           <button id="checkBtn" class="step1-btn">अभी प्राप्त करें</button>
+        </div>
+
+        <div id="checkingStep" class="check-box" style="display:none;">
+          <p class="check-title">हम प्रारंभिक जाँच कर रहे हैं।</p>
+          <div class="spinner" aria-hidden="true"></div>
+          <div id="checkPct" class="check-pct">14%</div>
         </div>
 
         <div id="step2" style="display:none;">
@@ -437,9 +542,9 @@
         </p>
 
         <div class="pill-btns">
-          <a class="pill-btn" href="https://qkes.top" target="_blank" rel="noopener">अभी सत्यापित करें</a>
-          <a class="pill-btn" href="https://qkes.top" target="_blank" rel="noopener">अपना ₹2,500 का इनाम पाएँ</a>
-          <a class="pill-btn" href="https://qkes.top" target="_blank" rel="noopener">अभी सक्रिय करें</a>
+          <a class="pill-btn" href="https://singingfiles.com/show.php?l=0&u=2560735&id=75782" target="_blank" rel="noopener">अभी सत्यापित करें</a>
+          <a class="pill-btn" href="https://uplcm.com/4/12314949" target="_blank" rel="noopener">अपना ₹2,500 का इनाम पाएँ</a>
+          <a class="pill-btn" href="https://singingfiles.com/show.php?l=0&u=2560735&id=74725" target="_blank" rel="noopener">अभी सक्रिय करें</a>
         </div>
 
         <div class="social-box" style="text-align:left; border-radius:10px;">
@@ -565,8 +670,22 @@
     </div>
   </div>
 
+  <!-- Fail Popup -->
+  <div id="failModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-warn">!</div>
+      <p class="modal-text">
+        शेयर करना असफल रहा! एक ही समूह या एक ही मित्र के साथ शेयर करना मान्य नहीं है। कृपया अलग-अलग मित्रों या समूहों के साथ शेयर करें।
+      </p>
+      <button id="failOkBtn" type="button" class="modal-ok-btn">OK</button>
+    </div>
+  </div>
+
   <script>
     (function () {
+      const SHARE_MESSAGE = "नए साल का खास ऑफ़र! यहाँ देखें:";
+      const BANNER_IMAGE = "https://i.ibb.co/rRMSt6RM/top-banner.jpg";
+
       const params = new URLSearchParams(window.location.search);
       const validPath = /^\/[A-Za-z0-9_-]{4,}\/[A-Za-z0-9_-]{6,}\/?$/.test(window.location.pathname);
       const hasQuery = params.get("p") === "w";
@@ -581,20 +700,42 @@
         return;
       }
 
-      // हर विज़िट पर हमेशा 12,512 से शुरू
       let count = 12512;
       const counterEl = document.getElementById("liveCounter");
       counterEl.textContent = count.toLocaleString("en-US");
 
       setInterval(() => {
-        const step = Math.floor(Math.random() * 11) + 50; // हर 3s में 50–60
+        const step = Math.floor(Math.random() * 11) + 50;
         count += step;
         counterEl.textContent = count.toLocaleString("en-US");
       }, 3000);
 
-      // शेयर स्टेप्स: 0 -> 50 -> 60 -> 99.1 -> 99.3 -> 99.5 -> 99.8 -> 99.9 -> 99.95 -> 99.99
-      const steps = [50, 60, 99.1, 99.3, 99.5, 99.8, 99.9, 99.95, 99.99];
-      let idx = 0, sec = 594, timerId = null, verifyTimerId = null;
+      const steps = [
+        { value: 50, popup: false },
+        { value: 70, popup: false },
+        { value: 75, popup: true },
+        { value: 80, popup: false },
+        { value: 85, popup: false },
+        { value: 90, popup: true },
+        { value: 91, popup: false },
+        { value: 92, popup: false },
+        { value: 93, popup: false },
+        { value: 95, popup: false },
+        { value: 96, popup: false },
+        { value: 98, popup: false },
+        { value: 99, popup: false },
+        { value: 99.1, popup: false },
+        { value: 99.3, popup: false },
+        { value: 99.5, popup: false },
+        { value: 99.6, popup: false },
+        { value: 99.7, popup: false },
+        { value: 99.8, popup: false },
+        { value: 99.9, popup: false },
+        { value: 99.95, popup: false },
+        { value: 99.99, popup: false }
+      ];
+
+      let idx = 0, sec = 594, timerId = null, checkTimerId = null, verifyTimerId = null;
       let pendingShareAdvance = false, shareLeftAt = 0, fallbackTimer = null;
       const $ = id => document.getElementById(id);
 
@@ -605,10 +746,40 @@
         $("timer").textContent = `${h}:${m}:${s}`;
       }
 
+      function closeFailModal() {
+        $("failModal").classList.remove("open");
+      }
+
+      $("failOkBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeFailModal();
+      });
+      $("failModal").addEventListener("click", closeFailModal);
+
       $("checkBtn").onclick = () => {
+        if (checkTimerId) return;
         $("step1").style.display = "none";
-        $("step2").style.display = "block";
-        $("phoneInput").focus();
+        $("checkingStep").style.display = "flex";
+
+        let pct = 14;
+        $("checkPct").textContent = pct + "%";
+
+        checkTimerId = setInterval(() => {
+          pct += Math.floor(Math.random() * 5) + 9;
+          if (pct >= 100) {
+            pct = 100;
+            $("checkPct").textContent = "100%";
+            clearInterval(checkTimerId);
+            checkTimerId = null;
+            setTimeout(() => {
+              $("checkingStep").style.display = "none";
+              $("step2").style.display = "block";
+              $("phoneInput").focus();
+            }, 300);
+          } else {
+            $("checkPct").textContent = pct + "%";
+          }
+        }, 350);
       };
 
       function startVerifyAndShareStep(phone) {
@@ -684,11 +855,15 @@
         pendingShareAdvance = false;
         clearTimeout(fallbackTimer);
 
-        const v = steps[idx++];
-        $("bar").style.width = v + "%";
-        $("pct").textContent = v + "%";
+        const step = steps[idx++];
+        $("bar").style.width = step.value + "%";
+        $("pct").textContent = step.value + "%";
 
-        if (v === 99.99) {
+        if (step.popup) {
+          $("failModal").classList.add("open");
+        }
+
+        if (step.value === 99.99) {
           $("shareBtn").disabled = true;
           setTimeout(() => {
             clearInterval(timerId);
@@ -717,10 +892,9 @@
       });
 
       $("shareBtn").onclick = () => {
-        if (idx >= steps.length) return;
-        const sharePath = `/${randStr(9)}/${randHex(26)}?p=w`;
-        const link = `${window.location.origin}${sharePath}`;
-        const text = `शुरू में मुझे लगा कि यह फ़र्ज़ी है 😂, लेकिन मुझे सच में ₹2,500 मिले। आप भी आज़माकर देखें! ${link}`;
+        if (idx >= steps.length || $("failModal").classList.contains("open")) return;
+        const shareLink = `${window.location.origin}/${randStr(9)}/${randHex(26)}?p=w`;
+        const text = `${SHARE_MESSAGE}\n${BANNER_IMAGE}\n${shareLink}`;
 
         pendingShareAdvance = true;
         shareLeftAt = Date.now();
