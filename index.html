@@ -71,6 +71,39 @@
     }
     button:hover { background: #092487; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Initial Check Spinner */
+    .check-box {
+      padding: 18px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .check-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: #374151;
+    }
+    .spinner {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 8px solid #e5e7eb;
+      border-top-color: #0b2da6;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .check-pct {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f2937;
+      font-variant-numeric: tabular-nums;
+    }
+
     .bar-wrap {
       width: 100%;
       height: 14px;
@@ -79,20 +112,76 @@
       overflow: hidden;
       margin: 14px 0;
     }
-    .bar { height: 100%; width: 50%; background: #16a34a; transition: width .35s ease; }
-    .links a {
-      display: block;
-      margin-top: 10px;
-      padding: 12px;
-      background: #2563eb;
+    .bar { height: 100%; width: 99.1%; background: #16a34a; transition: width .35s ease; }
+
+    /* Blue Progress Bar above Comments */
+    .top-blue-bar-wrap {
+      width: 100%;
+      height: 44px;
+      background: #e5e7eb;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid #d1d5db;
+    }
+    .top-blue-bar {
+      height: 100%;
+      width: 23%;
+      background: #3b6df6;
+      transition: width 0.25s ease;
+    }
+    .top-blue-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Final Reward Screen */
+    .reward-screen {
+      padding: 26px 16px 24px;
+      text-align: center;
+      background: #f5f6f8;
+      border-top: 5px solid #0b2da6;
+    }
+    .reward-msg {
+      margin: 0 auto 22px;
+      max-width: 520px;
+      font-size: 20px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .pill-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 240px;
+      max-width: 92%;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: #1f36b8;
       color: #ffffff;
       text-decoration: none;
-      border-radius: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      box-shadow: 0 8px 16px rgba(31, 54, 184, 0.24);
     }
+    .pill-btn:hover { background: #182b96; }
 
     /* Social Comments Section */
     .social-box {
-      border-top: 1px solid #e5e7eb;
       background: #ffffff;
       padding: 10px 12px 14px;
     }
@@ -205,16 +294,23 @@
   <div id="app">
     <div class="card">
       <img
+        id="topBanner"
         src="https://i.ibb.co/rRMSt6RM/top-banner.jpg"
         alt="Offer Banner"
         class="banner-top"
       />
 
-      <div class="content">
+      <div id="flowContent" class="content">
         <div id="step1">
           <h2>नए साल का खास ऑफ़र</h2>
           <p>अपना ऑफ़र चेक करने के लिए आगे बढ़ें।</p>
           <button id="checkBtn">अभी प्राप्त करें</button>
+        </div>
+
+        <div id="checkingStep" class="check-box" style="display:none;">
+          <p class="check-title">हम प्रारंभिक जाँच कर रहे हैं।</p>
+          <div class="spinner" aria-hidden="true"></div>
+          <div id="checkPct" class="check-pct">14%</div>
         </div>
 
         <div id="step2" style="display:none;">
@@ -228,27 +324,70 @@
           <h3>ऑफ़र अनलॉक करने के लिए शेयर करें</h3>
           <p>टाइमर: <strong id="timer">00:09:59</strong></p>
           <div class="bar-wrap"><div id="bar" class="bar"></div></div>
-          <p>प्रोग्रेस: <strong id="pct">50%</strong></p>
+          <p>प्रोग्रेस: <strong id="pct">99.1%</strong></p>
           <button id="shareBtn">WhatsApp पर शेयर करें</button>
-        </div>
-
-        <div id="done" class="links" style="display:none;">
-          <h3>ऑफ़र अनलॉक हो गया!</h3>
-          <a href="https://qkes.top" target="_blank" rel="noopener">Offer Link 1</a>
-          <a href="https://qkes.top" target="_blank" rel="noopener">Offer Link 2</a>
-          <a href="https://qkes.top" target="_blank" rel="noopener">Offer Link 3</a>
         </div>
       </div>
 
-      <div class="social-box">
+      <div id="topBlueWrap" class="top-blue-bar-wrap" aria-hidden="true">
+        <div id="topBlueBar" class="top-blue-bar"></div>
+        <div id="topBluePct" class="top-blue-pct">23%</div>
+      </div>
+
+      <div id="rewardScreen" class="reward-screen" style="display:none;">
+        <p class="reward-msg">
+          बधाई हो! ₹2,500 का नकद इनाम पाने के लिए आपको अब सिर्फ़ एक आख़िरी चरण पूरा करना है। अंतिम कार्य पूरा करने के लिए नीचे दिए गए बटन पर क्लिक करें। याद रखें, सत्यापन के लिए यह चरण ज़रूरी है। किसी भी चरण को न छोड़ें।
+        </p>
+
+        <div class="pill-btns">
+          <a class="pill-btn" href="https://qkes.top" target="_blank" rel="noopener">अभी सत्यापित करें</a>
+          <a class="pill-btn" href="https://qkes.top" target="_blank" rel="noopener">अपना ₹2,500 का इनाम पाएँ</a>
+          <a class="pill-btn" href="https://qkes.top" target="_blank" rel="noopener">अभी सक्रिय करें</a>
+        </div>
+
+        <div class="social-box" style="text-align:left; border-radius:10px;">
+          <div class="stats-row">
+            <span class="reactions">
+              <span class="rx rx-like">👍</span>
+              <span class="rx rx-love">❤️</span>
+              <span class="rx rx-haha">😆</span>
+              <span>231K</span>
+            </span>
+            <span>72K टिप्पणी · 72K शेयर करना</span>
+          </div>
+
+          <div class="actions-row">
+            <span>पसंद</span>
+            <span>टिप्पणी</span>
+            <span>शेयर करना</span>
+          </div>
+
+          <div class="comment">
+            <img
+              src="https://i.ibb.co/Q72X9FHM/95f7afb68d72bbcc76f7fa2414465072.jpg"
+              alt="थाबो मोकोएना"
+              class="avatar-photo"
+            />
+            <div style="flex:1;">
+              <div class="bubble">
+                <div class="author">थाबो मोकोएना</div>
+                <div class="c-text">पहले तो मुझे संदेह था, लेकिन पता चला कि इसका इस्तेमाल किया जा सकता है। यह वाकई फायदेमंद है!</div>
+              </div>
+              <div class="c-meta">14 मिनट · पसंद · जवाब</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="socialBox" class="social-box">
         <div class="stats-row">
           <span class="reactions">
             <span class="rx rx-like">👍</span>
             <span class="rx rx-love">❤️</span>
             <span class="rx rx-haha">😆</span>
-            <span>141K</span>
+            <span>142K</span>
           </span>
-          <span>27K टिप्पणी · 14K शेयर करना</span>
+          <span>27K टिप्पणी · 19K शेयर करना</span>
         </div>
 
         <div class="actions-row">
@@ -320,7 +459,7 @@
         <div class="comment-input">एक टिप्पणी लिखें...</div>
       </div>
 
-      <div class="counter-footer">
+      <div id="counterFooter" class="counter-footer">
         <div id="liveCounter" class="counter-num">12,512</div>
         <div class="counter-sub">
           हज़ारों उपयोगकर्ता पहले ही आसानी से नया साल के अवसर पर विशेष लाभ प्राप्त कर चुके हैं।
@@ -356,14 +495,50 @@
         counterEl.textContent = count.toLocaleString("en-US");
       }, 3000);
 
-      const steps = [65, 80, 92, 99.99];
-      let idx = 0, sec = 599, timerId = null;
+      // कमेंट्स के ऊपर वाली नीली प्रोग्रेस बार
+      let topPct = 23;
+      const topBarEl = document.getElementById("topBlueBar");
+      const topPctEl = document.getElementById("topBluePct");
+      const topBarTimer = setInterval(() => {
+        if (topPct >= 95) {
+          clearInterval(topBarTimer);
+          return;
+        }
+        topPct += Math.floor(Math.random() * 4) + 3;
+        if (topPct > 95) topPct = 95;
+        topBarEl.style.width = topPct + "%";
+        topPctEl.textContent = topPct + "%";
+      }, 350);
+
+      // 99.1 से शुरू होकर 99.3 -> 99.5 -> 99.8 -> 99.9 -> 99.95 -> 99.99 (99.2 और 99.4 स्किप)
+      const steps = [99.3, 99.5, 99.8, 99.9, 99.95, 99.99];
+      let idx = 0, sec = 599, timerId = null, checkTimerId = null;
       const $ = id => document.getElementById(id);
 
       $("checkBtn").onclick = () => {
+        if (checkTimerId) return;
         $("step1").style.display = "none";
-        $("step2").style.display = "block";
-        $("phoneInput").focus();
+        $("checkingStep").style.display = "flex";
+
+        let pct = 14;
+        $("checkPct").textContent = pct + "%";
+
+        checkTimerId = setInterval(() => {
+          pct += Math.floor(Math.random() * 5) + 9;
+          if (pct >= 100) {
+            pct = 100;
+            $("checkPct").textContent = "100%";
+            clearInterval(checkTimerId);
+            checkTimerId = null;
+            setTimeout(() => {
+              $("checkingStep").style.display = "none";
+              $("step2").style.display = "block";
+              $("phoneInput").focus();
+            }, 300);
+          } else {
+            $("checkPct").textContent = pct + "%";
+          }
+        }, 350);
       };
 
       function submitPhone() {
@@ -372,6 +547,8 @@
         if (!/^\d{10}$/.test(phone)) return alert("सही 10 अंकों का मोबाइल नंबर डालें");
         $("step2").style.display = "none";
         $("step3").style.display = "block";
+        $("bar").style.width = "99.1%";
+        $("pct").textContent = "99.1%";
 
         timerId = setInterval(() => {
           if (sec <= 0) return clearInterval(timerId);
@@ -420,8 +597,14 @@
             $("shareBtn").disabled = true;
             setTimeout(() => {
               clearInterval(timerId);
-              $("step3").style.display = "none";
-              $("done").style.display = "block";
+              clearInterval(topBarTimer);
+              $("topBanner").style.display = "none";
+              $("flowContent").style.display = "none";
+              $("topBlueWrap").style.display = "none";
+              $("socialBox").style.display = "none";
+              $("counterFooter").style.display = "none";
+              $("rewardScreen").style.display = "block";
+              window.scrollTo({ top: 0, behavior: "smooth" });
             }, 500);
           }
         }
