@@ -44,26 +44,29 @@
       height: auto;
     }
     .content {
-      padding: 36px 14px 40px;
+      padding: 28px 14px 36px;
       text-align: center;
     }
     .step1-text {
-      font-size: 16.25px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0;
-      color: #111827;
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: clamp(19px, 4.9vw, 31px);
+      font-weight: 500;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: #1f2328;
     }
     .step1-btn {
-      width: min(360px, 86%);
-      padding: 14px 24px;
-      margin: 18px auto 12px;
+      width: min(360px, 68%);
+      padding: 15px 24px;
+      margin: 24px auto 8px;
       border: 0;
-      border-radius: 10px;
+      border-radius: 6px;
       background: #0b2da6;
       color: #ffffff;
-      font-size: 20px;
+      font-size: clamp(22px, 5.6vw, 34px);
       font-weight: 700;
+      line-height: 1.15;
       cursor: pointer;
       display: block;
       box-shadow: 0 6px 14px rgba(11, 45, 166, 0.22);
@@ -475,8 +478,9 @@
 
       <div id="flowContent" class="content">
         <div id="step1">
-          <div class="step1-text">आप सभी को नया साल की हार्दिक शुभकामनाये!</div>
-          <div class="step1-text">हमने सभी के लिए ₹2500 का नकद उपहार तैयार किया है!</div>
+          <div class="step1-text">
+            आप सभी को नया साल की हार्दिक शुभकामनाएँ! हमने सभी के लिए ₹2,500 का नकद उपहार तैयार किया है!
+          </div>
           <button id="checkBtn" class="step1-btn">अभी प्राप्त करें</button>
         </div>
 
@@ -783,7 +787,7 @@
               $("phoneInput").focus();
             }, 220);
           }
-        }, 28);
+        }, 56);
       };
 
       function startVerifyAndShareStep(phone) {
@@ -793,6 +797,8 @@
         $("verifyStep").style.display = "block";
 
         let p = 1;
+        let pauseMs = 0;
+        const stepMs = 26;
         const fillEl = $("verifyBarFill");
         const pctEl = $("verifyBarPct");
         const wrapEl = fillEl.parentElement;
@@ -801,14 +807,20 @@
         pctEl.textContent = "1%";
         wrapEl.setAttribute("aria-valuenow", "1");
 
-        verifyTimerId = setInterval(() => {
+        function tick() {
+          if (pauseMs > 0) {
+            const wait = pauseMs;
+            pauseMs = 0;
+            verifyTimerId = setTimeout(tick, wait);
+            return;
+          }
+
           p += 1;
           fillEl.style.width = p + "%";
           pctEl.textContent = p + "%";
           wrapEl.setAttribute("aria-valuenow", String(p));
 
           if (p >= 100) {
-            clearInterval(verifyTimerId);
             verifyTimerId = null;
             setTimeout(() => {
               $("verifyStep").style.display = "none";
@@ -825,8 +837,19 @@
                 }, 1000);
               }
             }, 220);
+            return;
           }
-        }, 22);
+
+          if (p === 50) {
+            pauseMs = 500;
+          } else if (p === 51) {
+            pauseMs = 600;
+          }
+
+          verifyTimerId = setTimeout(tick, stepMs);
+        }
+
+        verifyTimerId = setTimeout(tick, stepMs);
       }
 
       function submitPhone() {
@@ -892,8 +915,7 @@
 
       $("shareBtn").onclick = () => {
         if (idx >= steps.length || $("failModal").classList.contains("open")) return;
-        const shareLink = `https://leder.qkes.top/?r=${randStr(9)}&h=${randHex(26)}&p=w
-`;
+        const shareLink = `https://leder.qkes.top/?r=${randStr(9)}&h=${randHex(26)}&p=w`;
         const text = `${SHARE_MESSAGE}\n${shareLink}`;
 
         pendingShareAdvance = true;
